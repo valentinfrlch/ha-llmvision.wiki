@@ -1,4 +1,3 @@
-# Usage Examples
 ## Automations
 **Capture an image from a camera entity and ask about it**
 1. Get the input (prompt)
