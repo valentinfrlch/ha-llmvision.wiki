@@ -1,9 +1,9 @@
 ## Integration with Extended OpenAI Conversation
 ### Getting Started
-Check out [Extended OpenAI Conversation](https://github.com/jekalmin/extended_openai_conversation) created by [jekalmin](https://github.com/jekalmin)
+Check out [Extended OpenAI Conversation](https://github.com/jekalmin/extended_openai_conversation) created by [jekalmin](https://github.com/jekalmin) and make sure you install and set it up correctly. (You'll need an OpenAI API key for this)
 
 > [!IMPORTANT]
-You need to expose the camera entities you want GPT-4 to see in _Home Assistant Settings > Assist > Expose_
+With the default prompt template, you need to expose the camera entities you want GPT-4 to see in _Home Assistant Settings > Assist > Expose_
 
 ### Examples
 **Example 1:** “Is someone at the front door?”
