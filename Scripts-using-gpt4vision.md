@@ -43,7 +43,7 @@ sequence:
 
 
 ## Check for a car in the driveway based on license plates
-Thanks to @WouterN  
+Thanks to @WouterJN  
 This script can recognize cars based on their license plates.  
 You could also use this as a rough blueprint to check if the person at the front door is from UPS, DHL etc.
 1. Capture a snapshot on your front door camera
