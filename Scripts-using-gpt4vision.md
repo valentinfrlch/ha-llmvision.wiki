@@ -50,7 +50,8 @@ You could also use this as a rough blueprint to check if the person at the front
 2. Send the image to GPT along with a prompt to check for your license plate
 3. Return a JSON with a key `car_in_driveway` which is `true` if a car with your license plate has been detected, `false` otherwise.
 4. If the key is `true`, set `input_boolean.car_in_driveway` to true. (You'll need to create the input boolean in the helpers section in Home Assistant).
-```
+
+```yaml
 alias: Carport Cam
 sequence:
   - service: camera.snapshot
@@ -65,7 +66,7 @@ sequence:
       image_file: /config/www/tmp/carport.jpg
       provider: OpenAI
       model: gpt-4o
-      target_width: 1280
+      target_width: 512
       temperature: 0.5
       detail: low
       message: >-
@@ -74,27 +75,4 @@ sequence:
         "car_in_driveway," which should be set to true if - and only  if - there is a car with the license number provided above in the 
         driveway and false otherwise.
     response_variable: response
-  - choose:
-      - conditions:
-          - condition: template
-            value_template: >-
-              {{ ((states('input_text.test') |regex_replace(find='```json
-
-              ', replace='', ignorecase=False) |regex_replace(find='
-
-              ```', replace='', ignorecase=False)  ) |
-              from_json).car_in_driveway }}
-            enabled: true
-        sequence:
-          - service: input_boolean.turn_on
-            target:
-              entity_id: input_boolean.car_in_driveway
-            data: {}
-    default:
-      - service: input_boolean.turn_off
-        target:
-          entity_id: input_boolean.car_in_driveway
-        data: {}
-    enabled: true
-mode: single
 ```
