@@ -75,4 +75,27 @@ sequence:
         "car_in_driveway," which should be set to true if - and only  if - there is a car with the license number provided above in the 
         driveway and false otherwise.
     response_variable: response
+  - choose:
+      - conditions:
+          - condition: template
+            value_template: >-
+              {{ (( response.response_text |regex_replace(find='```json
+
+              ', replace='', ignorecase=False) |regex_replace(find='
+
+              ```', replace='', ignorecase=False)  ) |
+              from_json).car_in_driveway }}
+            enabled: true
+        sequence:
+          - service: input_boolean.turn_on
+            target:
+              entity_id: input_boolean.car_in_driveway
+            data: {}
+    default:
+      - service: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.car_in_driveway
+        data: {}
+    enabled: true
+mode: single
 ```
