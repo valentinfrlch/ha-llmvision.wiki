@@ -13,18 +13,16 @@ The LLM will pass all available cameras to gpt4vision and respond appropriately.
 
 ### Overview
 1. Take `message `and `entity_ids` as inputs
-2. Takes a snapshot for each `entity `in `entity_ids` and saves to  `/config/www/tmp/{{entity_id}}.jpg` (You can change the path but leave the variable 
-    in place. You also need to change the path accordingly in the service call to gpt4vision.)
-3. Call gpt4vision with all images at once along with the `message`
+2. Call gpt4vision with all images at once along with the `message`
 
 > [!NOTE]
-> You may also want to change the `provider`, `max_tokens`, `temperature` and `model`. See the docs for possible values.
+> You may also want to change the `provider`, `max_tokens`, `temperature` and `model`. See the README for possible values.
 
 
 ```yaml
 - spec:
     name: describe_camera_feed
-    description: Get a description what's happening on security cameras around the house
+    description: Get a description whats happening on security cameras around the house
     parameters:
       type: object
       properties:
@@ -43,26 +41,12 @@ The LLM will pass all available cameras to gpt4vision and respond appropriately.
   function:
     type: script
     sequence:
-    - repeat:
-        sequence:
-          - service: camera.snapshot
-            metadata: {}
-            data:
-              filename: /config/www/tmp/{{repeat.item}}.jpg
-            target:
-              entity_id: "{{repeat.item}}"
-        for_each: "{{ entity_ids }}"
     - service: gpt4vision.image_analyzer
-      metadata: {}
       data:
         provider: Ollama
-        model: gpt-4-vision-preview
         max_tokens: 100
-        target_width: 1000
         temperature: 0.3
-        image_file: |-
-          {%for camera in entity_ids%}/config/www/tmp/{{camera}}.jpg
-          {%endfor%}
+        image_entity: "{{entity_ids}}"
         message: "{{message}}"
       response_variable: _function_result
 ```
