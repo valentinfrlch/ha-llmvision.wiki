@@ -1,9 +1,7 @@
 ## Capture an image from a camera entity and ask about it
 This script will
-1. Get the input (prompt)
-2. Capture a snapshot
-3. Process the image along with your prompt
-Send the response to a tts entity
+1. Request a camera to be analyzed based on a prompt
+2. Send the response to a tts entity
 ```yaml
 alias: Example
 fields:
@@ -13,21 +11,15 @@ fields:
     name: prompt
     required: true
 sequence:
-  - service: camera.snapshot
-    metadata: {}
-    data:
-      filename: >-
-        /config/www/tmp/f51fbdc6f87267b1346efccc796dd6c450ff71b66ec5e795921d442a0305a0ac.jpg
-    target:
-      entity_id: camera.front_door
   - service: gpt4vision.image_analyzer
     metadata: {}
     data:
       max_tokens: 100
       model: gpt-4o
       target_width: 1280
-      image_file: >-
-        /config/www/tmp/f51fbdc6f87267b1346efccc796dd6c450ff71b66ec5e795921d442a0305a0ac.jpg
+      image_entity:
+        - camera.front_door
+        - camera.garage
       message: "{{ prompt }}"
     response_variable: response
   - service: tts.speak
@@ -46,24 +38,18 @@ sequence:
 Thanks to @WouterJN for sharing this script!  
 This script can recognize cars based on their license plates.  
 You could also use this as a rough blueprint to check if the person at the front door is from UPS, DHL etc.
-1. Capture a snapshot on your front door camera
-2. Send the image to GPT along with a prompt to check for your license plate
+1. Analyze current frame of `camera.carport` with GPT along with a prompt to check for your license plate
 3. Return a JSON with a key `car_in_driveway` which is `true` if a car with your license plate has been detected, `false` otherwise.
 4. If the key is `true`, set `input_boolean.car_in_driveway` to true. (You'll need to create the input boolean in the helpers section in Home Assistant).
 
 ```yaml
 alias: Carport Cam
 sequence:
-  - service: camera.snapshot
-    data:
-      filename: /config/www/tmp/carport.jpg
-    target:
-      entity_id:
-        - camera.entity_id
   - service: gpt4vision.image_analyzer
     data:
       max_tokens: 100
-      image_file: /config/www/tmp/carport.jpg
+      image_entity:
+        - camera.carport
       provider: OpenAI
       model: gpt-4o
       target_width: 512
