@@ -1,7 +1,7 @@
 # Cards
 ## Vertical Stack In Card
 <p align="center">
-<img src="https://github.com/user-attachments/assets/5626fa32-4714-4c19-9f9a-b332ca91169b" width="50%">
+<img src="https://github.com/user-attachments/assets/5626fa32-4714-4c19-9f9a-b332ca91169b" width="60%">
 </p>
 
 
