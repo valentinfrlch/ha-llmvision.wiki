@@ -14,3 +14,5 @@ Feel free to share your scripts in the [Home Assistant Community](https://commun
 
 ## Frontend
 > Cards to bring LLM Vision directly into your Home Assistant Dashboard
+
+[🡭 Frontend](https://github.com/valentinfrlch/ha-llmvision/wiki/Frontend)
