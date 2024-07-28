@@ -11,7 +11,7 @@ fields:
     name: prompt
     required: true
 sequence:
-  - service: gpt4vision.image_analyzer
+  - service: llmvision.image_analyzer
     metadata: {}
     data:
       max_tokens: 100
@@ -45,7 +45,7 @@ You could also use this as a rough blueprint to check if the person at the front
 ```yaml
 alias: Carport Cam
 sequence:
-  - service: gpt4vision.image_analyzer
+  - service: llmvision.image_analyzer
     data:
       max_tokens: 100
       image_entity:
