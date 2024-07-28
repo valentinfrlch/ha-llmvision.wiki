@@ -9,11 +9,11 @@ With the default prompt template, you need to expose the camera entities you wan
 **Example 1:** “Is someone at the front door?”
 The LLM understands that you want to know about the front door and therefore only passes your front door camera to gpt4vision.  
 **Example 2:** “What’s happening around the house?”
-The LLM will pass all available cameras to gpt4vision and respond appropriately.
+The LLM will pass all available cameras to LLM Vision and respond appropriately.
 
 ### Overview
 1. Take `message `and `entity_ids` as inputs
-2. Call gpt4vision with all images at once along with the `message`
+2. Call LLM Vision with all images at once along with the `message`
 
 > [!NOTE]
 > You may also want to change the `provider`, `max_tokens`, `temperature` and `model`. See the README for possible values.
@@ -41,7 +41,7 @@ The LLM will pass all available cameras to gpt4vision and respond appropriately.
   function:
     type: script
     sequence:
-    - service: gpt4vision.image_analyzer
+    - service: llmvision.image_analyzer
       data:
         provider: Ollama
         max_tokens: 100
